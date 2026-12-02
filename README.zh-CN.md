@@ -2,7 +2,7 @@
 
 在你正在准备的提交上，用 LLM 生成规范、清晰的 **Conventional Commits** 提交信息——直接在 OpenIDEA 的原生提交面板里完成。
 
-这是 OpenIDEA 的 WebAssembly 插件（Rust SDK，插件 API 1.5），产品行为参考 IntelliJ 插件 [git-commit-message-helper](https://github.com/AutismSuperman/git-commit-message-helper)。
+这是 OpenIDEA 的 WebAssembly 插件（Rust SDK，插件 API 1.19），产品行为参考 IntelliJ 插件 [git-commit-message-helper](https://github.com/AutismSuperman/git-commit-message-helper)。
 
 ## 功能
 
@@ -23,7 +23,7 @@
 
 ## 环境要求
 
-- OpenIDEA 0.1.41 或更新（插件 API 1.5）。
+- OpenIDEA 0.1.56 或更新（插件 API 1.19）。
 - 一个 OpenAI 兼容 / OpenAI Responses / Anthropic Messages 端点。API Key 存在系统钥匙串，是插件 secret `api-key`，不写入设置或插件存储。
 
 不需要 `git` 命令：待提交内容和 diff 由 IDE 提供。
@@ -41,7 +41,7 @@ cargo test
 cargo build --release --target wasm32-wasip2
 mkdir -p dist
 cp target/wasm32-wasip2/release/openidea_plugin_commit_message_helper.wasm dist/plugin.wasm
-openidea-plugin pack . --out dist/qszfy666.commit-message-helper-0.9.0.oiplugin   # 未签名，本地安装用
+openidea-plugin pack . --out dist/qszfy666.commit-message-helper-0.10.0.oiplugin   # 未签名，本地安装用
 ```
 
 然后：

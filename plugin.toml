@@ -1,14 +1,14 @@
 id = "qszfy666.commit-message-helper"
 name = "Git Commit Message Helper"
-version = "0.9.0"
+version = "0.10.0"
 description = "Generate a Conventional Commits message for the changes selected in OpenIDEA's native Commit panel, with an LLM."
 authors = ["qszfy666"]
 license = "Apache-2.0"
 icon = "icons/icon.svg"
 icon-dark = "icons/icon_dark.svg"
-change-notes = "0.9.0 — simpler: the Commit panel keeps Generate and Generate with Requirements; the Format button, the field editor, model and prompt profiles, key slots 2–4 and the Models, Request URL, Thinking Levels and Thinking Help actions are removed, and saved profile values are no longer read. Needs OpenIDEA 0.1.41 (plugin API 1.5); new optional capability net:ask reaches an HTTPS endpoint outside the provider list once you allow that host."
+change-notes = "0.10.0 — rebuild against OpenIDEA 0.1.56 (plugin API 1.19) so the plugin loads on current OpenIDEA; the previous 0.9.0 build imported the retired 1.5 interfaces and no longer loaded. No settings, prompts or behaviour changed."
 categories = ["vcs", "ai"]
-engines.openidea = "^1.5"
+engines.openidea = "^1.19"
 wasm = "dist/plugin.wasm"
 # Sets the two button context keys at start-up, so a hidden button is
 # hidden from the first frame instead of after the first command.

@@ -2,7 +2,7 @@
 
 Generate a clear, consistent **Conventional Commits** message for the commit you are preparing, with an LLM — directly from OpenIDEA's native Commit panel.
 
-This is an OpenIDEA WebAssembly plugin (Rust SDK, plugin API 1.5). It is inspired by the IntelliJ plugin [git-commit-message-helper](https://github.com/AutismSuperman/git-commit-message-helper), but uses OpenIDEA's plugin model.
+This is an OpenIDEA WebAssembly plugin (Rust SDK, plugin API 1.19). It is inspired by the IntelliJ plugin [git-commit-message-helper](https://github.com/AutismSuperman/git-commit-message-helper), but uses OpenIDEA's plugin model.
 
 ## What it does
 
@@ -23,7 +23,7 @@ This is an OpenIDEA WebAssembly plugin (Rust SDK, plugin API 1.5). It is inspire
 
 ## Requirements
 
-- OpenIDEA 0.1.41 or newer (plugin API 1.5).
+- OpenIDEA 0.1.56 or newer (plugin API 1.19).
 - An OpenAI-compatible, OpenAI Responses, or Anthropic Messages endpoint. The API key is stored in the system keychain as the plugin secret `api-key`, never in settings or storage.
 
 No `git` binary is needed: the IDE supplies the pending commit and its diffs.
@@ -44,7 +44,7 @@ cargo test
 cargo build --release --target wasm32-wasip2
 mkdir -p dist
 cp target/wasm32-wasip2/release/openidea_plugin_commit_message_helper.wasm dist/plugin.wasm
-openidea-plugin pack . --out dist/qszfy666.commit-message-helper-0.9.0.oiplugin   # unsigned, for local install
+openidea-plugin pack . --out dist/qszfy666.commit-message-helper-0.10.0.oiplugin   # unsigned, for local install
 ```
 
 Then either:

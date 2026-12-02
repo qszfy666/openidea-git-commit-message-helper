@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0
+
+适配新版 OpenIDEA：重新用插件 API 1.19 构建，让插件能在当前 OpenIDEA（0.1.56）里加载。
+
+- **升级到插件 API 1.19**：SDK 依赖从 `v0.1.41` 改为 `v0.1.56`，`engines.openidea` 改为 `"^1.19"`。0.9.0 的 wasm 导入的是 `openidea:plugin/*@1.5.0`，而 OpenIDEA 0.1.56 只提供 `@1.19.0`，组件因此无法实例化、插件根本不加载；这是「插件不兼容新版本」的原因。
+- 源码无需改动：1.19 的 Rust 宿主 API 与本插件用到的接口兼容（`setting_string`/`setting_bool`/`setting_number`、`secret_is_set`、`begin_task`、`pending_commit`/`set_commit_message`、`fetch`、`Project::notify`、`copy_to_clipboard` 等签名一致），`cargo test` 101 项全部通过。
+- 设置、提示词、模板、按钮和行为都不变；从 0.9.0 升级无需迁移任何配置。
+- 说明：提交信息里出现的 `pi v1.7.0 … ## Context … ## Skills …` 不是本插件生成的。它是 IDE 内置的 **Generate Commit Message with Agent** 调用 `pi` 编码代理（pi-acp 1.7.0）时写进提交框的代理系统提示；本插件只会按约定式提交模板渲染模型返回的字段，正文永远以 `type(scope): ` 开头。
+
 ## 0.9.0
 
 简化版：提交面板只保留生成和按补充要求生成，去掉不常用的按钮、编辑器和档案；升级到插件 API 1.5，需要 OpenIDEA 0.1.41。
