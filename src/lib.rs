@@ -336,21 +336,17 @@ impl Plugin for CommitMessageHelper {
             }
             "template-help" => Self::report(ctx, strings, Ok(strings.template_help.to_owned())),
             "template-default" => Self::report(ctx, strings, self.restore_default(strings)),
-            "test" => match self.test_connection() {
-                Ok((message, diagnostics)) => {
-                    notify(
-                        ctx,
-                        NotificationLevel::Info,
-                        &format!(
-                            "{}\n{message}\n\n{}",
-                            strings.test_ok,
-                            diagnostics.summary()
-                        ),
-                    );
-                    Ok(None)
-                }
-                Err(error) => Err(error),
-            },
+            "test" => Self::report(
+                ctx,
+                strings,
+                self.test_connection().map(|(message, diagnostics)| {
+                    format!(
+                        "{}\n{message}\n\n{}",
+                        strings.test_ok,
+                        diagnostics.summary()
+                    )
+                }),
+            ),
             _ => Err(Error::NotFound(format!("unknown command {id}"))),
         }
     }
@@ -1098,7 +1094,32 @@ mod tests {
         });
 
         let result = CommitMessageHelper.run_command("test", &host.invocation(), None);
-        assert!(result.is_err(), "a non-JSON answer is not a passing test");
+        assert!(
+            result.is_ok(),
+            "the command reports the failed test: {result:?}"
+        );
+        let shown = shown_in_project(&host);
+        let body = &shown.last().expect("the failed test reports").body;
+        assert!(body.contains("non-JSON"), "{body}");
+    }
+
+    #[test]
+    fn test_command_reports_a_denied_network_permission() {
+        let host = MockHost::install().with_capabilities(&["secrets"]);
+        host.set_secret("api-key", "test-key");
+
+        let result = CommitMessageHelper.run_command("test", &host.invocation(), None);
+        assert!(
+            result.is_ok(),
+            "the command reports the denied request: {result:?}"
+        );
+        assert!(
+            host.requests().is_empty(),
+            "the host denies the request before opening a connection"
+        );
+        let shown = shown_in_project(&host);
+        let body = &shown.last().expect("the denied test reports").body;
+        assert!(body.contains("net:api.deepseek.com"), "{body}");
     }
 
     /// The LLM settings own the endpoint, model, sampling and token limit.
